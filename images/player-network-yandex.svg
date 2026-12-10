@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1040" height="432" viewBox="0 0 1040 432" xml:lang="ru"
+     role="img" aria-labelledby="title description" text-anchor="middle">
+  <title id="title">Игровая сеть в Yandex Cloud — пример для команды № 1</title>
+  <desc id="description">Первый игрок команды № 1 получает адрес 10.60.1.4 в VPN. Его компьютер подключается через интернет к бастиону по адресу из поля Endpoint в профиле WireGuard. Бастион передаёт трафик на VPN-сервер по UDP 51820. Адрес VPN-сервера в туннеле — 10.60.0.1. Через VPN доступны ForcAD по адресу 10.61.0.1 и свой vulnbox по адресу 10.60.1.3. После открытия сети доступен vulnbox команды № 2 по адресу 10.60.2.3. Публичное табло ForcAD открывается через бастион по HTTP.</desc>
+  <defs>
+    <style>
+      text { font-family: "Inter", "Segoe UI", "DejaVu Sans", sans-serif; fill: #174e70; }
+      .heading { font-size: 23px; font-weight: 600; fill: #173c55; }
+      .example { font-size: 17px; font-weight: 400; fill: #48667b; }
+      .name { font-size: 18px; font-weight: 600; }
+      .ip { font: 16px "IBM Plex Mono", Consolas, "DejaVu Sans Mono", monospace; fill: #24577c; }
+      .note { font-size: 15px; fill: #45647b; }
+      .cable { fill: none; stroke: #327cb6; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .internet-cable { stroke: #3b505e; }
+      .device { stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+    </style>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M12 0v60 M24 0v60 M36 0v60 M48 0v60 M0 12h60 M0 24h60 M0 36h60 M0 48h60"
+            fill="none" stroke="#edf1f4" stroke-width="0.6"/>
+      <path d="M0 60V0h60" fill="none" stroke="#dee6eb" stroke-width="1"/>
+    </pattern>
+    <g id="server" class="device">
+      <path d="M-22-23l10-9h35l-10 9Z" fill="#65abc9"/>
+      <path d="M13-23l10-9v52l-10 9Z" fill="#095279"/>
+      <path d="M-22-23h35v52h-35Z" fill="#0877a6"/>
+      <rect x="-16" y="-16" width="22" height="7" rx="1" fill="#115b82"/>
+      <path d="M-12-12.5h8M-16 18H6" fill="none"/>
+      <circle cx="-13" cy="11" r="1.8" fill="#fff" stroke="none"/>
+    </g>
+    <g id="rack" class="device">
+      <path d="M-32-8l13-12h52L20-8Z" fill="#65abc9"/>
+      <path d="M20-8l13-12V7L20 18Z" fill="#095279"/>
+      <path d="M-32-8h52v26h-52Z" fill="#0877a6"/>
+      <rect x="-25" y="-1" width="21" height="7" rx="1" fill="#115b82"/>
+      <path d="M-21 2.5h12M1 1h4m-4 4h4"/>
+      <circle cx="12" cy="3" r="2" fill="#fff" stroke="none"/>
+    </g>
+    <g id="router" class="device">
+      <path d="M-37-7v16c0 7 17 13 37 13s37-6 37-13V-7Z" fill="#076591"/>
+      <ellipse cx="0" cy="-7" rx="37" ry="13" fill="#2589b6"/>
+      <g fill="none" stroke-width="2.2" stroke-linecap="round">
+        <path d="m-21-13 12 4m-4-4 4 4-6 1M21 0 9-4m4 4-4-4 6-1"/>
+        <path d="m7-10 11-4m-6-1 6 1-3 4M-7-4l-11 4m6 1-6-1 3-4"/>
+      </g>
+    </g>
+    <g id="desktop" class="device">
+      <path d="m-28-25 7-7h48l-7 7Z" fill="#65abc9"/>
+      <path d="m20-25 7-7V2l-7 7Z" fill="#095279"/>
+      <rect x="-28" y="-25" width="48" height="34" rx="2" fill="#0877a6"/>
+      <rect x="-23" y="-20" width="38" height="24" rx="2" fill="#105e89"/>
+      <path d="M-8 9h11v5H-8Z" fill="#095279"/>
+      <path d="m-29 14 7-5h13v4H6V9h21l-7 5Z" fill="#65abc9"/>
+      <path d="M-29 14h49v8h-49Z" fill="#0877a6"/>
+      <path d="m20 14 7-5v7l-7 6Z" fill="#095279"/>
+      <path d="m-28 25-6 6h49l5-6Z" fill="#267fa7"/>
+    </g>
+  </defs>
+
+  <rect width="1040" height="432" fill="#fff"/>
+  <rect width="1040" height="432" fill="url(#grid)"/>
+  <text class="heading" x="28" y="35" text-anchor="start">Игровая сеть в Yandex Cloud<tspan class="example" dx="6">· пример для команды № 1</tspan></text>
+
+  <g id="cables" class="cable">
+    <path d="M130 112h44c64 0 58 121 132 121h50"/>
+    <path d="M130 310h44c61 0 66-67 132-67h50" stroke-dasharray="6 5"/>
+    <path d="M388 117v111"/>
+    <path d="M420 235h149"/>
+    <path d="M407 91h160q28 0 28 28v105"/>
+    <path class="internet-cable" d="M620 235c36 0 47 7 100 7m109 0c38 0 47-7 96-7"/>
+  </g>
+  <text class="note" x="507" y="79">Публичное табло · HTTP</text>
+  <text class="note" x="493" y="222">UDP 51820</text>
+
+  <g id="own-vulnbox">
+    <use xlink:href="#server" x="110" y="112"/>
+    <text class="name" x="110" y="165">Ваш vulnbox</text>
+    <text class="ip" x="110" y="187">10.60.1.3</text>
+  </g>
+  <g id="other-vulnbox">
+    <use xlink:href="#server" x="110" y="310"/>
+    <text class="name" x="110" y="363">Vulnbox соперника</text>
+    <text class="ip" x="110" y="385">10.60.2.3</text>
+    <text class="note" x="110" y="408">После открытия сети</text>
+  </g>
+  <g id="forcad">
+    <use xlink:href="#server" x="388" y="91"/>
+    <text class="name" x="350" y="88" text-anchor="end">ForcAD</text>
+    <text class="ip" x="350" y="110" text-anchor="end">10.61.0.1</text>
+  </g>
+  <g id="vpn">
+    <use xlink:href="#router" x="388" y="235"/>
+    <text class="name" x="388" y="286">VPN (WireGuard)</text>
+    <text class="ip" x="388" y="308">10.60.0.1</text>
+  </g>
+  <g id="bastion">
+    <use xlink:href="#rack" x="595" y="235"/>
+    <text class="name" x="595" y="286">Бастион</text>
+    <text class="note" x="595" y="308">Endpoint из профиля</text>
+  </g>
+  <g id="internet" transform="translate(770 235)">
+    <path d="M-49 21c-16 1-23-12-15-23-7-12 3-24 18-22 8-13 24-16 36-8
+             13-12 32-8 39 5 17-5 32 5 32 18 14 2 17 16 7 24-1 13-15 17-27 12
+             -11 9-23 8-33 2-13 8-25 6-34-1-10 5-18 2-23-7Z"
+          fill="#fff" stroke="#3b505e" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="0" y="5" font-size="17">Интернет</text>
+  </g>
+  <g id="player">
+    <use xlink:href="#desktop" x="948" y="235"/>
+    <text class="name" x="948" y="286">ПК игрока</text>
+    <text class="ip" x="948" y="308">10.60.1.4<tspan class="note" dx="5" font-family="Segoe UI, sans-serif">в VPN</tspan></text>
+  </g>
+</svg>
